@@ -1,21 +1,27 @@
-// Importamos la conexión que configuramos en config.js
-const mongoose = require('./config');
+// Requerimos mongoose directamente para acceder a la creación de esquemas (Schemas).
+const mongoose = require('mongoose');
 
-// Definimos el esquema del usuario (la estructura de los datos)
+/**
+ * Definimos el Esquema del Usuario:
+ * Este objeto determina qué campos son obligatorios y sus restricciones técnicas.
+ */
 const userSchema = new mongoose.Schema({
     username: {
-        type: String,
-        required: true,
-        unique: true // No permite dos usuarios con el mismo nombre
+        type: String,      // Tipo de dato: Cadena de texto.
+        required: true,    // Restricción: Campo obligatorio para el registro.
+        unique: true       // Restricción: No permite identificadores de técnico duplicados.
     },
     password: {
-        type: String,
-        required: true
+        type: String,      // Tipo de dato: Cadena de texto (Pin de seguridad).
+        required: true     // Restricción: Campo obligatorio.
     }
 });
 
-// Creamos el modelo a partir del esquema
+/**
+ * Creamos el Modelo 'User' a partir del esquema definido.
+ * Este modelo nos permite realizar operaciones CRUD (Crear, Leer, Actualizar, Borrar).
+ */
 const User = mongoose.model('User', userSchema);
 
-// Exportamos el modelo para poder usarlo en app.js
+// Exportamos el modelo para que la lógica de autenticación en app.js pueda consultarlo.
 module.exports = User;
